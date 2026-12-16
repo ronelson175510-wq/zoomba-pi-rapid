@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+
+         body {
+            background-color: white;
+            font-family: Arial, sans-serif;
+            margin: 10;
+            overflow: hidden;
+        }
+
+.collapsible {
+    background: rgba(255, 255, 255, 0.2); 
+  border-radius: 16px;
+  border: 1px solid rgba(255, 255, 255, 0.3); 
+  backdrop-filter: blur(10px); 
+-webkit-backdrop-filter: blur(10px); 
+ box-shadow:
+ 0 4px 30px rgba(0, 0, 0, 0.1), 
+inset 0 0 15px rgba(135, 135, 135, 0.1); 
+  color: white;
+  cursor: pointer;
+  padding: 18px;
+  width: 100%;
+  gap: 2px;
+  margin-bottom: 10px;
+  justify-content: space-between;
+  text-align: left;
+  outline: none;
+  font-size: 15px;
+}
+
+.active, .collapsible:hover {
+  background-color: #cecbcb;
+}
+
+.content {
+  padding: 0 18px;
+  display: none;
+  overflow: hidden;
+  background-color: transparent;
+  color: white;
+}
+</style>
+</head>
+<body style=" background-image: linear-gradient( to right,black, black, black, black, black, red, red,red, red);">
+
+<h1 style="color: white;">Frequenly asked questions</h1>
+
+<p>A Collapsible:</p>
+<button type="button" class="collapsible">What are the frequently asked questions?</button>
+<div class="content">
+  <p>The frequently asked are a list of questions that we thought
+  
+  </p>
+</div>
+
+<p style="color: white;">The frequenlt asked questions:</p>
+<button type="button" class="collapsible">How can i get a refund?</button>
+<div class="content">
+  <p>If your order(s) is available for a refund, you can apply by clicking on the button "Get help" located in the Subheader bellow the black and red top header
+    or you can do so byt clicking on the live chat button. Here is how you know if your order(s) qualify for a refund:
+    <ul>
+        <li>You order someting but the order never arrive.</li>
+        <li>You receive the wrong order or item.</li>
+        <li>You have proof that the driver steal your order.</li>
+    </ul>
+  </p>
+  </div>
+<button type="button" class="collapsible">Open Section 2</button>
+<div class="content">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</div>
+<button type="button" class="collapsible">Open Section 3</button>
+<div class="content">
+  <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.</p>
+</div>
+
+
+
+    <script src="script.js"></script>
+</body>
+</html>

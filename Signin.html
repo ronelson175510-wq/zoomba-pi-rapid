@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign in</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: black;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+
+        video {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .signin-container {
+            position: relative;
+            z-index: 1;
+            background-color: rgba(0, 0, 0, 0.7);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            
+            height: 250px;
+            box-shadow: 0 0 10px rgba(255, 255, 255, 0.5);
+        }
+
+        .signin-container input {
+            width: 90%;
+            padding: 10px;
+            margin: 1px 0;
+            border: none;
+            border-radius: 5px;
+        }
+
+        .Signin-btn{
+            width: 50%;
+            padding: 10px;
+            background-color: red;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .Forget-btn{
+            text-decoration: none;
+            width: 50%;
+            padding: 10px;
+            background-color: transparent;
+            color: red;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .Picklanguage {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            z-index: 2;
+        }
+
+        .Picklanguage summary {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            cursor: pointer;
+            list-style: none;
+        }
+
+        .Picklanguage summary::-webkit-details-marker {
+            display: none;
+        }
+
+        .language-icon {
+            width: 20px;
+            height: 20px;
+            fill: none;
+            stroke: red;
+            stroke-width: 1.8;
+            pointer-events: none;
+        }
+
+        .Picklanguage select {
+            position: absolute;
+            top: 42px;
+            right: 0;
+            width: 130px;
+            height: 72px;
+            cursor: pointer;
+        }
+
+        .Picklanguage:not([open]) select {
+            display: none;
+        }
+
+        .language-select-option  {
+            background-color: black;
+            color: white;
+            border: 1.5px solid rgb(150, 149, 149);
+            border-radius: 6px;
+            resize: none;
+            overflow: auto;
+            text-align: center;
+            align-items: center;
+        }
+
+        .language-select-option option {
+            background-color: black;
+            color: white;
+            
+        }
+
+    </style>
+</head>
+<body>
+
+    <video autoplay playsinline>
+        <source src="./Zoomba pi rapid assets/Zoomba pi rapid.mp4" type="video/mp4">
+    </video>
+<div class="signin-container">
+    <p><input type="text" placeholder=" Username or Email"></p>
+    <p><input type="password" placeholder="Password"></p>
+    <button class="Signin-btn">Sign In</button>
+    <button class="Forget-btn" style="text-decoration: none;">Forgot Password?</button>
+    <p>Create an account</p>
+</div>  
+
+<details class="Picklanguage">
+    <summary aria-label="Choose language">
+        <svg class="language-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="12" cy="12" r="9"></circle>
+            <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+            <path d="M3 12h18M5.2 7h13.6M5.2 17h13.6"></path>
+        </svg>
+    </summary>
+    <select aria-label="Choose language" class="language-select-option" size="3">
+        <option value="en">English</option>
+        <option value="fr">French</option>
+        <option value="ht">Creole</option>
+    </select>
+</details>
+</body>
+</html>

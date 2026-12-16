@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Account Page</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .header {
+            background-image: linear-gradient(to right, black, black, black, red);
+            color: white;
+            padding: 20px;
+            width: 100%;
+            height: 10px;
+            box-sizing: border-box;
+            display: block;
+        }
+
+        .Total-balance {
+            font-size: 12px;
+          
+            margin-top: 12px;
+            margin-left: auto;
+            
+            
+           
+           
+            font-family: times new roman, sans-serif;
+           
+           
+            
+            
+        }
+
+        .Header-left-icons {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-top: -45px;
+            margin-left: -10px;
+
+        }
+
+        .Subheader {
+            background-color: rgb(249, 246, 227);
+            color: black;
+            padding: 10px;
+            gap: 12px;
+            height: 40px;
+            width: 100%;
+            box-sizing: border-box;
+            display: flex;
+            align-items: center;
+            justify-content: space-evenly;
+            font-size: 12px;
+        }
+
+        .Subheader-item {
+            display: flex;
+            align-items: center;
+            gap: 3px;
+            font-size: 11px;
+        }
+
+        .Ai-icons {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            border-radius: 22px;
+            background-color: rgb(236, 224, 179);
+            padding: 5px 10px;
+        }
+
+        .Trackorders{
+            background-color: white;
+            border: 1.3px solid rgb(227, 224, 224);
+            text-align: center;
+            align-items: center;
+            display: flex;
+            justify-content: center;
+            margin: auto;
+            border-radius: 22px;
+            font-family: 'Times New Roman', Times, serif;
+            width: 190px;
+            height: 50px;
+            cursor: pointer;
+        }
+
+.Live-chat-btn {
+  background-image: linear-gradient(to right, black, black, black, red);
+  justify-content: center;
+  align-items: center;
+  display: flex;
+  position: fixed;
+  color: white;
+  border: 1.5px solid rgba(255, 230, 0, 0.433);
+  border-radius: 50%;
+  bottom: 20px;
+  right: 20px;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  z-index: 10;
+}
+
+.Live-chat-sheet {
+  position: fixed;
+  bottom: 80px;
+  right: 20px;
+  width: 300px;
+  height: 450px;
+  background-color: white;
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+  display: flex;
+  flex-direction: column;
+  opacity: 0;
+  transform: translateY(24px);
+  pointer-events: none;
+  transition: transform 0.25s ease, opacity 0.25s ease;
+  z-index: 20;
+}
+
+.Live-chat-sheet.is-open {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.Live-chat-body {
+  flex: 1;
+  position: relative;
+}
+
+
+
+.Live-chat-header {
+  background-image: linear-gradient(to right, black, black, black, red) ;
+  color: white;
+  padding: 10px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.Live-chat-close-btn {
+  background: none;
+    border: none;
+    color: white;
+    font-size: 24px;
+    cursor: pointer;
+    float: right;
+}
+   
+.Live-chat-actions{
+  position: absolute;
+  left: 12px;
+  right: 12px;
+  bottom: 42px;
+  height: 60px;
+}
+
+
+.Live-chat-input {
+    resize: none;
+    text-align: left;
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    padding: 10px 84px 10px 14px;
+    border: 1.5px solid #ccc;
+    border-radius: 22px;
+    width: 100%;
+    font-family: 'Times New Roman', Times, serif;
+    height: 100%;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+}
+
+.typing-status {
+  position: absolute;
+  background-color: rgb(231, 226, 226);
+  font-family: 'Times New Roman', Times, serif;
+  color: black;
+  left: 14px;
+  
+  bottom: 110px;
+  margin: 0;
+  border-radius: 22px;
+  font-size: 12px;
+}
+
+.Live-chat-send-btn {
+    position: absolute;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    padding: 8px;
+    color: black;
+    cursor: pointer;
+
+}
+
+.Live-chat-voice-btn {
+    position: absolute;
+    top: 50%;
+    right: 44px;
+    transform: translateY(-50%);
+    border: none;
+    background: none;
+    padding: 8px;
+    color: black;
+    cursor: pointer;
+}
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="Header-left-icons">
+            <i class="fa-solid fa-bars-staggered fa-flip-horizontal fa-xl" style="color: rgb(255, 212, 59);"></i>
+             <div class ="Total-balance">
+              <p id="balance" style="font-size: 22px;"></p>
+             </div>
+        </div>
+      
+    
+           
+    </div>
+
+     <div class="Subheader">
+        <div class="Subheader-item">
+            <a href="homepage.html"><i class="fa-solid fa-arrow-left-long fa-lg" style="color: rgb(255, 212, 59);"></i></a>
+            <span>Go back</span>
+        </div>
+        <div class="Subheader-item">
+            <i class="fa-solid fa-utensils fa-sm" style="color: rgb(255, 212, 59);"></i>
+            <span>Order History</span>
+        </div>
+        <div class="Ai-icons">
+              <i class="fa-solid fa-wand-magic-sparkles fa-sm" style="color: rgb(255, 212, 59);"></i>
+              <span>For you</span>
+        </div>
+        <div class="Subheader-item">
+            <i class="fa-solid fa-message fa-lg" style="color: rgb(255, 212, 59);"></i>
+            <span>Get help</span>
+        </div>
+        
+    
+      </div>
+
+
+
+
+
+   <button class="Live-chat-btn" id="liveChatBtn" type="button" aria-label="Open live chat">
+    <i class="fa-solid fa-message fa-lg" style="color: rgb(255, 212, 59);"></i>
+   </button>
+
+<div class="Live-chat-sheet" id="liveChatSheet">
+  <div class="Live-chat-header">
+    <span>Live Chat</span>
+    <button type="button" class="Live-chat-close-btn" id="closeChatBtn" aria-label="Close live chat">&times;</button>
+  </div>
+  <div class="Live-chat-body">
+    <p id="IstypingResultbtn" class="typing-status" aria-live="polite"></p>
+  </div>
+    <div class="Live-chat-actions">
+     <textarea id="Chatinput" rows="2" placeholder="Type your message..." class="Live-chat-input"></textarea>
+      <button class="Live-chat-send-btn"><i class="fa-solid fa-paper-plane fa-rotate-by fa-lg" style="color: rgb(2, 2, 2); --fa-rotate-angle: 50deg;"></i></button>
+      <button class="Live-chat-voice-btn"><i class="fa-solid fa-microphone-lines fa-lg" style="color: rgb(255, 0, 0);"></i></button>
+    </div>
+</div>
+
+<script src="script.js"></script>  
+</body>
+</html>

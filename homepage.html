@@ -1,0 +1,592 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Homepage</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.3.1/css/all.min.css">
+    <style>
+        body {
+            background-color: white;
+            font-family: Arial, sans-serif;
+            margin: 0;
+            overflow: hidden;
+        }
+
+        .page-layout {
+            display: flex;
+            min-height: 100vh;
+            height: 100vh;
+            width: 100%;
+            overflow: hidden;
+        }
+
+        .page-content {
+            flex: 1;
+            min-width: 0;
+            position: relative;
+            height: 100vh;
+            overflow-y: auto;
+            box-sizing: border-box;
+            padding-bottom: 60px;
+        }
+
+        .header {
+           
+            background-image: linear-gradient(to right, black, black, black, red);
+            color: white;
+            padding: 20px;
+            width: 100%;
+            height: 10px;
+            box-sizing: border-box;
+            display: flex;  
+           
+            align-items: center;
+            justify-content: flex-start;
+        }
+
+        .Sidemenu {
+            height: 100vh;
+            width: 0;
+            flex: 0 0 auto;
+            position: relative;
+            z-index: 1;
+            box-sizing: border-box;
+            background-image: linear-gradient(black, black, black, rgba(255, 255, 0, 0.4), red, red);
+            overflow-x: hidden;
+            transition: width 0.5s;
+            padding-top: 60px;
+        }
+
+        .Sidemenu a {
+             padding: 8px 8px 8px 32px;
+        text-decoration: none;
+        font-size: 25px;
+        
+         color: #818181;
+          display: block;
+          transition: 0.3s;
+        }
+
+        .Sidemenu a:hover {
+            color: red;
+        }
+
+        .Sidemenu .close-btn {
+            position: absolute;
+            margin-top: -70px;
+            
+            float: right;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .SidemenuProfile{
+           position: absolute; 
+            top:0;
+            left: 0;
+            background-color: transparent;
+            
+            padding: 10px;
+            width: 100%;
+        }
+
+
+        .Logo {
+            font-size: 14px;
+           margin-left: -19px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 10px;
+           font-family:Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif;
+            text-transform: uppercase;
+            font-weight: bold;
+            color: red;
+            text-shadow: linear-gradient(to right, red, orange) 2px 2px 4px rgba(0, 0, 0, 0.5);
+            margin-right: 20px;
+
+        }
+
+        .Header-icons {
+            display: flex;
+            align-items: center;
+            margin-left: auto;
+            gap: 30px;
+        }
+
+        .NotificationBuble {
+            position: relative;
+            display: inline-block;
+            background-color: red;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            text-align: center;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: bold;
+            margin-top: -20px;
+            margin-right: -60px;
+        }
+
+         .Sidecart {
+             height: 100%;
+            width: 0;
+            position: fixed;
+          z-index: 1;
+          
+          top: 0;
+           right: 0;
+          background-image: linear-gradient(white, white, white, red);
+        overflow-x: hidden;
+         transition: 0.5s;
+         padding-top: 60px;
+        }
+
+        .Sidecart a {
+             padding: 8px 8px 8px 32px;
+        text-decoration: none;
+        font-size: 25px;
+        
+         color: #818181;
+          display: block;
+          transition: 0.3s;
+        }
+
+        .Sidemenu a:hover {
+            color: red;
+        }
+
+        .Sidecart .close-btn {
+            position: absolute;
+            margin-top: -70px;
+            
+            float: right;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .empty-cart{
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            font-size: 35px;
+            margin-top: 102px;
+            
+        }
+
+        .Add-items-btn{
+            background-color: red;
+            width: 220px;
+            gap:7px;
+            height: 40px;
+            border-radius: 20px;
+            border: none;
+            margin: 0 auto;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            display: flex;
+        }
+
+        
+
+        .Subheader {
+            background-image: linear-gradient(to right, rgba(250, 250, 250, 0.8), rgba(255, 255, 0, 0.4), rgba(255, 255, 0, 0.4), rgba(255, 255, 0, 0.4), red,red);
+            color: black;
+            padding: 10px;
+            height: 10px;
+            display: flex;
+            align-items: center;
+            justify-content:space-between;
+            gap: 20px;
+            font-size: 12px;
+        }
+
+        .Suggestions {
+            padding: 10px;
+            margin-top: -10px;
+            font-size: 14px;
+            font-weight: bold;
+            color: black;
+            display: flex;
+            align-items: center;
+            gap: 1px;
+            
+        }
+
+        .Filter-section {
+            float: right;
+            margin-top: -55px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            
+            padding: 10px;
+        }
+
+       .Food-display {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 10px;
+            width: 180px;
+            height: 150px;
+            margin-top: 10px;
+            float: left;
+        }
+
+        #foodImage {
+            width: 100%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+
+         .Food-display2 {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            padding: 10px;
+            width: 180px;
+            height: 150px;
+            margin-top: 10px;
+            float: left;
+        }
+
+        #foodImage2 {
+            width: 100%;
+            height: 90%;
+            object-fit: cover;
+            border-radius: 5px;
+        }
+       
+
+        .Footer {
+           background-color: black;
+            color: white;
+            margin:0;
+            padding: 10px;
+            left: 0;
+            position: absolute;
+            bottom: 0;
+            width: 100%;
+            height: 26px;
+            box-sizing: border-box;
+            
+            display: flex;
+            justify-content: center;
+            
+        }
+
+        .Published-products-section {
+            clear: both;
+            padding: 8px 10px;
+        }
+
+        .Published-products-section h2 {
+            margin: 0 0 8px;
+            font-size: 16px;
+        }
+
+        .Published-products-status {
+            margin: 0 0 8px;
+            color: #555;
+            font-size: 13px;
+        }
+
+        .Published-products-feed {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+            gap: 10px;
+            max-height: 260px;
+            overflow-y: auto;
+        }
+
+        .Published-product-card {
+            overflow: hidden;
+            border: 1px solid #ddd;
+            border-radius: 10px;
+            background: white;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.12);
+        }
+
+        .Published-product-card img {
+            display: block;
+            width: 100%;
+            height: 120px;
+            object-fit: cover;
+        }
+
+        .Published-product-details {
+            padding: 8px;
+        }
+
+        .Published-product-details h3,
+        .Published-product-details p {
+            margin: 0 0 5px;
+            overflow-wrap: anywhere;
+        }
+
+        .Published-product-price {
+            color: #c00;
+            font-weight: bold;
+        }
+
+        .Search-icon {
+            background-image: linear-gradient( black, black, red, red);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            
+            transform: translateY(-69%);
+            display: flex;
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            
+
+
+        
+        }
+
+        .Searchpage {
+            height: 100%;
+            width: 0;
+            position: fixed;
+            z-index: 1;
+            top: 0;
+            left: 0;
+            bottom: 0;
+            box-sizing: border-box;
+            background-image: linear-gradient(white, white, white, red);
+            overflow-x: hidden;
+            transition: 0.5s;
+            padding-top: 60px;
+        }
+
+        .Searchpage a {
+             padding: 8px 8px 8px 32px;
+        text-decoration: none;
+        font-size: 25px;
+        
+         color: #818181;
+          display: block;
+          transition: 0.3s;
+        }
+
+        .Searchpage a:hover {
+            color: red;
+        }
+
+        .Searchpage .Close-search-btn {
+            position: absolute;
+            margin-top: -70px;
+            
+            float: right;
+            right: 10px;
+            font-size: 24px;
+            cursor: pointer;
+        }
+
+        .Searchpage-actions{
+            display: flex;
+           margin: auto;
+           margin-top: -22px;
+           gap: 7px;
+           text-align: center;
+           justify-content: center;
+           align-items: center;
+        }
+
+        .Searchplaceholder{
+            
+            text-align: left;
+            align-items: center;
+           font-family: Arial, Helvetica, sans-serif;
+           
+            border-radius: 22px;
+            background-color: white;
+            border: 1.2px solid rgb(196, 192, 192);
+            width: 80%;
+            resize: none;
+            height: 38px;
+            box-sizing: border-box;
+            padding: 8px 12px;
+        }
+
+        .Submit-search-btn{
+            background-image: linear-gradient(to right, red,yellow);
+            border-radius: 50%;
+            border: 1.3px solid rgb(237, 237, 237);
+            width: 38px;
+            height: 38px;
+        }
+
+        .Search-voice{
+            width: 150px;
+            height: 70px;
+            display: flex;
+            margin: auto;
+              text-align: center;
+            align-items: center;
+            justify-content: center;
+            margin-top: 365px;
+              background: rgba(255, 255, 255, 0.2); /* semi‑transparent */
+          border-radius: 16px;
+           border: 1px solid rgba(255, 255, 255, 0.3); /* subtle edge highlight */
+        backdrop-filter: blur(10px); /* frosted blur */
+        -webkit-backdrop-filter: blur(10px); /* Safari support */
+        box-shadow:
+         0 4px 30px rgba(0, 0, 0, 0.1), /* soft ambient shadow */
+        inset 0 0 15px rgba(135, 135, 135, 0.1); /* inner highlight */
+        }
+
+       
+        .Search-voice-btn{
+            text-align: center;
+            align-items: center;
+            justify-content: center;
+            background: none;
+            border: none;
+            cursor: pointer;
+        }
+
+        .Search-voice-text{
+            font-style: italic;
+            text-align: center;
+        }
+
+        
+        .Text{
+            text-align: center;
+            margin-top: 17px;
+        }
+    </style>
+</head>
+<body>
+<div class="page-layout">
+    <div class="Sidemenu" id="mySidenav">
+        <div class="SidemenuProfile">
+            <p id="greeting" style="color: white;"></p>
+        <a href="javascript:void(0)" class="close-btn" onclick="closeNav()">&times;</a>
+        </div>
+        <a href="#">Home</a>
+        <a href="#">Profile</a>
+        <a href="#">Settings</a>
+        <a href="#">Logout</a>
+        <a href="#"><i class="fa-solid fa-circle-question fa-lg" style="color: rgb(255, 212, 59);"></i>Frequently asked questions</a>
+    </div>
+    <main class="page-content">
+<div class="header">
+    <div class="Logo" >
+        <span style="cursor: pointer;" onclick="openNav()"><i class="fa-solid fa-bars fa-lg" style="color: rgb(255, 212, 59);"></i></span>
+
+       <h3 style="color: red; font-family: Arial, sans-serif; font-size: 16px; margin-left: -5px;">Zoomba Pi Rapid</h3>
+    </div>
+    <div class="Header-icons">
+
+        
+
+        
+         <span id="notification" class="NotificationBuble">3</span>
+         <i class="fa-solid fa-bell fa-lg" style="color: rgb(255, 212, 59);"></i>
+        <i class="fa-solid fa-guitar fa-lg" style="color: rgb(255, 212, 59);"></i>
+        
+        
+       <span style="cursor: pointer;" onclick="Opencart()"><i class="fa-solid fa-cart-shopping fa-lg" style="color: rgb(255, 255, 255);"></i></span>
+          <div class="Sidecart" id="Sidecart">
+          <a href="javascript:void(0)" class="close-btn" onclick="Closecart()">&times;</a>
+          <div class="empty-cart">
+            <i class="fa-solid fa-cart-shopping fa-2xl" style="color: rgb(246, 7, 7);"></i>
+            <p style="text-align: center; align-items: center; justify-content: center; color: black;">Your cart is empty</p>
+            <button class="Add-items-btn">
+                <h3>Start adding items</h3>
+                <i class="fa-solid fa-magnifying-glass fa-lg" style="color: rgb(252, 251, 248);"></i></h3>
+            </button>
+            
+         </div>
+        </div>
+    
+    </div>
+</div>
+
+
+
+<div class="Subheader">
+    <p><i class="fa-solid fa-fire fa-sm" style="color: rgb(255, 212, 59);"></i> Deals</p>
+    <p>Alcohol</p>
+    <p>Grocery</p>
+    <p>Food</p>
+     <a href="accountpage.html"><i class="fa-solid fa-gear fa-lg" style="color: rgb(255, 212, 59);"></i></a>
+
+</div>
+
+<div class="Suggestions">
+    <p id="pickforyou" style="color: black;"></p>
+    <i class="fa-solid fa-location-dot fa-lg" style="color: rgb(255, 212, 59);"></i>
+</div>
+
+<div class="Filter-section">
+    <select id="filterSelect" style="padding: 5px; border-radius: 5px; border: 1px solid #ccc;">
+        <i class="fa-solid fa-sliders fa-lg" style="color: rgb(255, 212, 59);"></i>
+        <option value="all"> All</option>
+        <option value="Price-low">$0 - $50</option>
+        <option value="Price-high">$50 - $100</option>
+        <option value="food">Food</option>
+    </select>
+
+   
+    
+</div>
+
+
+
+ <div class="Food-display">
+        <img id="foodImage" src="./Zoomba pi rapid assets/Haitian food.jpg" alt="Haitian Food">
+        <p style="text-align: center; font-size: 12px; font-weight: bold; font-family: Arial, sans-serif;">Diri kole ak akra </p>
+</div>
+
+<div class="Food-display2">
+        <img id="foodImage2" src="./Zoomba pi rapid assets/grio.jpg" alt="Haitian Food">
+        <p style="text-align: center; font-size: 12px; font-weight: bold; font-family: Arial, sans-serif;">Grio ak bannann fri</p>
+</div>
+
+    <div class="Footer">
+        
+          <span class="Search-icon" style="cursor: pointer;" onclick="Opensearch()"><i class="fa-solid fa-magnifying-glass fa-lg" style="color: rgb(255, 212, 59);"></i></span>
+
+        <div class="Searchpage" id="Searchsheet">
+          <a href="javascript:void(0)" class="Close-search-btn" onclick="Closesearch()">&times;</a>
+            <div class="Searchpage-actions">
+              <textarea class="Searchplaceholder" rows="3" placeholder="Search your favorite food"></textarea>
+               <button class="Submit-search-btn">
+                 <i class="fa-solid fa-magnifying-glass fa-lg" style="color: rgb(252, 252, 252);"></i>
+              </button>
+
+            </div>
+           <div class="Search-voice">
+            <button class="Search-voice-btn">  <i class="fa-solid fa-microphone-lines fa-shake fa-2xl" style="color: rgb(255, 120, 0);"></i></button>
+            
+           </div>
+           <div class="Search-voice-text">
+            <h3>Tap here to say something</h3>
+            </div>
+        </div> 
+    
+        
+          
+       
+    </div>
+
+    </main>
+</div>
+<script src="script.js"></script>
+</body>
+</html>
