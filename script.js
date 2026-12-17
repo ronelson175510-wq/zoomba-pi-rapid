@@ -264,3 +264,40 @@ for (i = 0; i < coll.length; i++) {
 }
 
 
+//Change location js
+
+function myFunction() {
+    var input, filter, ul, li, a, i, txtValue;
+    input = document.getElementById("myInput");
+    filter = input.value.toUpperCase();
+    ul = document.getElementById("myUL");
+    li = ul.getElementsByTagName("li");
+    for (i = 0; i < li.length; i++) {
+        a = li[i].getElementsByTagName("a")[0];
+        txtValue = a.textContent || a.innerText;
+        if (txtValue.toUpperCase().indexOf(filter) > -1) {
+            li[i].style.display = "";
+        } else {
+            li[i].style.display = "none";
+        }
+    }
+}
+
+const locationFilterToggle = document.getElementById("locationFilterToggle");
+const locationFilter = document.getElementById("locationFilter");
+
+if (locationFilterToggle && locationFilter) {
+  function toggleLocationFilter() {
+    locationFilter.hidden = !locationFilter.hidden;
+    locationFilterToggle.setAttribute("aria-expanded", String(!locationFilter.hidden));
+  }
+
+  locationFilterToggle.addEventListener("click", toggleLocationFilter);
+  locationFilterToggle.addEventListener("keydown", function (event) {
+    if (event.key === "Enter" || event.key === " ") {
+      event.preventDefault();
+      toggleLocationFilter();
+    }
+  });
+}
+
