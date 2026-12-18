@@ -284,7 +284,7 @@ function myFunction() {
 }
 
 const locationFilterToggle = document.getElementById("locationFilterToggle");
-const locationFilter = document.getElementById("locationFilter");
+const locationFilter = document.getElementById("myLocation") || document.getElementById("locationFilter");
 
 if (locationFilterToggle && locationFilter) {
   function toggleLocationFilter() {
